@@ -16,12 +16,12 @@ export default function Header(){
          *  - transition-all duration-300: Animates the expansion smoothly over 300ms.
          * */
         <header className='w-full bg-black'> 
-            <nav className='mx-auto flex items-center justify-between p-5'> 
+            <nav className='mx-auto flex items-center justify-between py-5 px-12'> 
                 <Link href='/' className='text-xl font-bold'>
                     Logo
                 </Link>  
 
-                <ul className='flex items-center gap-12 text-amber-400'>
+                <ul className='flex items-center mr-8 gap-12 text-amber-400 '>
                     <li>
                         <Link href='/' className='hover:text-yellow-200'>
                             Home
