@@ -51,7 +51,7 @@ export default function Header(){
                     </Link>
                 </div>
 
-                <ul className='flex items-center mr-10 gap-14 font-[Arial,Helvetica,sans-serif] text-xl font-bold'>
+                <ul className='flex items-center mr-20 gap-14 font-[Arial,Helvetica,sans-serif] text-xl font-bold'>
                     {links.map(({href, label}) => (
                         <li key={href}>
                         <Link href={href} className={linkStyle}>{label}</Link>
