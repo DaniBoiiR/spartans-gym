@@ -29,7 +29,7 @@ export default function Header(){
          *  - w-0 group-hover:w-full: Starts the line at zero width and expands it to full width on hover.
          *  - transition-all duration-300: Animates the expansion smoothly over 300ms.
          * */
-        <header className='w-full bg-black border-b-2 border-white-600'> 
+        <header className='w-full bg-black border-b-[0.5px] border-[#4c4c4c]'> 
             <nav className='mx-auto flex items-center justify-between'> 
                 <div className="group relative h-24 aspect-[5/1] shrink-0 overflow-hidden">
                     {/* Background wings: placed by the middle of the artwork */}
