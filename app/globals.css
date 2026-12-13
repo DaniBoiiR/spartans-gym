@@ -1,3 +1,4 @@
+/* Global CSS - Applies to every webpage. Use for unifiying styles  */
 @import "tailwindcss";
 
 :root {

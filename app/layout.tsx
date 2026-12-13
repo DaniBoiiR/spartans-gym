@@ -1,3 +1,4 @@
+/* Global layout - layout of the webpage with common components (Header, Footer, Sidebar) */
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
