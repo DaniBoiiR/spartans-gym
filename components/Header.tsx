@@ -22,16 +22,10 @@ export default function Header(){
          * Header which stretches accross full screen
          * Nav: Flexbox Row Navigation bar, Vertically alligns items (Centers Links - 1rem/p4 Padding)
          * ul: Unordered list of links to other web pages (li = list item)
-         * Underline Transition: 
-         *  - group & relative (on <Link>): relative keeps the underline anchored directly beneath "Book Now", while group lets the inner <span> react whenever you hover over the parent link.
-         *  - h-0.5 bg-red-500 (on <span>): Creates a 2px tall red line.
-         *  - -bottom-1: Places the line 4px below the text (matching underline-offset-4).
-         *  - w-0 group-hover:w-full: Starts the line at zero width and expands it to full width on hover.
-         *  - transition-all duration-300: Animates the expansion smoothly over 300ms.
          * */
         <header className='w-full bg-black border-b-[0.5px] border-[#4c4c4c]'> 
             <nav className='mx-auto flex items-center justify-between'> 
-                <div className="group relative h-24 aspect-[5/1] shrink-0 overflow-hidden">
+                <div className="group relative h-30 aspect-[5/1] shrink-0 overflow-hidden">
                     {/* Background wings: placed by the middle of the artwork */}
                     <Image
                         src="/spartans mma wing crop logo white eagle.svg"
