@@ -28,8 +28,7 @@ export default function Header(){
          * */
         <header className='sticky top-0 z-50 w-full bg-black border-b-[0.5px] border-[#4c4c4c]'>
             <nav className='mx-auto flex items-center justify-between'>
-                <div className="group relative h-20 sm:h-24 md:h-30 aspect-[7/2] sm:aspect-[5/1] shrink-0 overflow-hidden">
-                    {/* Background wings: placed by the middle of the artwork */}
+                <div className="group relative aspect-[5/1] w-[calc(100%-4rem)] max-w-[400px] shrink-0 overflow-hidden sm:h-24 sm:w-auto sm:max-w-none md:h-30">                    {/* Background wings: placed by the middle of the artwork */}
                     <Image
                         src="/spartans mma wing crop logo white eagle.svg"
                         alt=""
