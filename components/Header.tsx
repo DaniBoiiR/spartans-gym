@@ -1,31 +1,34 @@
-/* Global Header Component */ 
+/* Global Header Component */
 'use client'
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-
+ 
+/* Mobile optimization */
+import MobileMenu from './MobileMenu';
+ 
+/* Map for links */
+const links = [
+    {href: '/about-us', label: 'About Us' },
+    {href: '/programs', label: 'Programs' },
+    {href: '/coaches', label: 'Our Team' },
+    {href: '/contact', label: 'Contact Us' },
+];
+ 
 export default function Header(){
     /* Style variable for fade animation */
     const linkStyle = 'text-[#bc9845] transition-colors duration-300 ease-in-out hover:text-yellow-100'
-
-    /* Map for links */
     const pathname = usePathname();
-    const links = [
-        {href: '/about-us', label: 'About Us' },
-        {href: '/programs', label: 'Programs' },
-        {href: '/coaches', label: 'Our Team' },
-        {href: '/contact', label: 'Contact Us' },
-    ];
-
+ 
     return(
         /**
          * Header which stretches accross full screen
          * Nav: Flexbox Row Navigation bar, Vertically alligns items (Centers Links - 1rem/p4 Padding)
          * ul: Unordered list of links to other web pages (li = list item)
          * */
-        <header className='w-full bg-black border-b-[0.5px] border-[#4c4c4c]'> 
-            <nav className='mx-auto flex items-center justify-between'> 
-                <div className="group relative h-30 aspect-[5/1] shrink-0 overflow-hidden">
+        <header className='sticky top-0 z-50 w-full bg-black border-b-[0.5px] border-[#4c4c4c]'>
+            <nav className='mx-auto flex items-center justify-between'>
+                <div className="group relative h-20 sm:h-24 md:h-30 aspect-[7/2] sm:aspect-[5/1] shrink-0 overflow-hidden">
                     {/* Background wings: placed by the middle of the artwork */}
                     <Image
                         src="/spartans mma wing crop logo white eagle.svg"
@@ -33,10 +36,10 @@ export default function Header(){
                         width={500}
                         height={500}
                         priority
-                        className="pointer-events-none absolute left-[32%] top-[65%] h-auto w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30 
+                        className="pointer-events-none absolute left-[32%] top-[65%] h-auto w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30
                         origin-center transition duration-700 ease-out group-hover:opacity-40 motion-safe:group-hover:scale-110"
                     />
-
+ 
                     {/* Main eagle: placed by where its head is */}
                     <Link href="/" aria-label="Spartans MMA home" className="absolute inset-0 z-10">
                         <Image
@@ -50,14 +53,15 @@ export default function Header(){
                         />
                     </Link>
                 </div>
-
-                <ul className='flex items-center mr-20 gap-14 font-[Arial,Helvetica,sans-serif] text-xl font-bold'>
+ 
+                {/* Desktop links */}
+                <ul className='hidden xl:flex items-center whitespace-nowrap mr-8 2xl:mr-20 gap-6 2xl:gap-14 font-[Arial,Helvetica,sans-serif] text-xl font-bold'>
                     {links.map(({href, label}) => (
                         <li key={href}>
-                        <Link href={href} className={linkStyle}>{label}</Link>
+                            <Link href={href} className={linkStyle}>{label}</Link>
                         </li>
                     ))}
-
+ 
                     <li className="ml-6">
                         <Link href='/booking' className='group relative inline-block -mt-1 text-xl font-bold text-white transition-colors duration-300'>
                             Book Now
@@ -65,7 +69,11 @@ export default function Header(){
                         </Link>
                     </li>
                 </ul>
+ 
+                {/* Mobile and tablet menu. The key closes it whenever the page changes */}
+                <MobileMenu key={pathname} links={links} />
             </nav>
-        </header> 
+        </header>
     )
 }
+ 
