@@ -1,10 +1,6 @@
 /* Global Header Component */
-'use client'
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
- 
-/* Mobile optimization */
 import MobileMenu from './MobileMenu';
  
 /* Map for links */
@@ -18,7 +14,6 @@ const links = [
 export default function Header(){
     /* Style variable for fade animation */
     const linkStyle = 'text-[#bc9845] transition-colors duration-300 ease-in-out hover:text-yellow-100'
-    const pathname = usePathname();
  
     return(
         /**
@@ -70,7 +65,7 @@ export default function Header(){
                 </ul>
  
                 {/* Mobile and tablet menu. The key closes it whenever the page changes */}
-                <MobileMenu key={pathname} links={links} />
+                <MobileMenu links={links} />
             </nav>
         </header>
     )

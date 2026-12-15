@@ -1,19 +1,22 @@
 'use client'
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
  
 type MobileMenuProps = {
     links: { href: string; label: string }[];
 };
 
 export default function MobileMenu({ links }: MobileMenuProps) {    
-    const [open, setOpen] = useState(false);
-    const close = () => setOpen(false);
- 
+    const pathname = usePathname();
+    const [openPath, setOpenPath] = useState<string | null>(null);
+    const open = openPath === pathname;      // auto-closes when the page changes
+    const close = () => setOpenPath(null);
+
     /* Close the menu with the Escape key */
     useEffect(() => {
         if (!open) return;
-        const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+        const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && setOpenPath(null);
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [open]);
@@ -25,7 +28,7 @@ export default function MobileMenu({ links }: MobileMenuProps) {
             {/* Hamburger button, turns into an X when open */}
             <button
                 type='button'
-                onClick={() => setOpen(!open)}
+                onClick={() => setOpenPath(open ? null : pathname)}
                 aria-label={open ? 'Close menu' : 'Open menu'}
                 aria-expanded={open}
                 aria-controls='mobile-menu'
