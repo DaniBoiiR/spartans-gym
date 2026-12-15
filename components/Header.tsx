@@ -28,7 +28,7 @@ export default function Header(){
          * */
         <header className='sticky top-0 z-50 w-full bg-black border-b-[0.5px] border-[#4c4c4c]'>
             <nav className='mx-auto flex items-center justify-between'>
-                <div className="group relative aspect-[5/1] w-[calc(100%-4rem)] max-w-[400px] shrink-0 overflow-hidden sm:h-24 sm:w-auto sm:max-w-none md:h-30">                    {/* Background wings: placed by the middle of the artwork */}
+                <div className="group relative aspect-[5/1] h-10 shrink-0 overflow-hidden sm:h-12 md:h-15"> 
                     <Image
                         src="/spartans mma wing crop logo white eagle.svg"
                         alt=""
@@ -54,7 +54,7 @@ export default function Header(){
                 </div>
  
                 {/* Desktop links */}
-                <ul className='hidden xl:flex items-center whitespace-nowrap mr-8 2xl:mr-20 gap-6 2xl:gap-14 font-[Arial,Helvetica,sans-serif] text-xl font-bold'>
+                <ul className='hidden xl:flex items-center whitespace-nowrap mr-8 2xl:mr-20 gap-6 2xl:gap-14 font-[Arial,Helvetica,sans-serif] font-bold'>
                     {links.map(({href, label}) => (
                         <li key={href}>
                             <Link href={href} className={linkStyle}>{label}</Link>
