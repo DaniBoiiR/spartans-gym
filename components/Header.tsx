@@ -23,18 +23,17 @@ export default function Header(){
          * */
         <header className='sticky top-0 z-50 w-full bg-black border-b-[0.5px] border-[#4c4c4c]'>
             <nav className='mx-auto flex items-center justify-between'>
-                <div className="group relative aspect-[5/1] h-10 shrink-0 overflow-hidden sm:h-12 md:h-15"> 
+                <div className="group relative aspect-[7/1] h-11 shrink-0 overflow-hidden sm:h-16 md:h-20">
                     <Image
                         src="/spartans mma wing crop logo white eagle.svg"
                         alt=""
                         width={500}
                         height={500}
                         priority
-                        className="pointer-events-none absolute left-[32%] top-[65%] h-auto w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30
+                        className="pointer-events-none absolute left-[23%] top-[65%] h-auto w-[135%] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-30
                         origin-center transition duration-700 ease-out group-hover:opacity-40 motion-safe:group-hover:scale-110"
                     />
- 
-                    {/* Main eagle: placed by where its head is */}
+
                     <Link href="/" aria-label="Spartans MMA home" className="absolute inset-0 z-10">
                         <Image
                             src="/spartans mma full logo white eagle.svg"
@@ -42,15 +41,14 @@ export default function Header(){
                             width={500}
                             height={500}
                             priority
-                            className="absolute left-[32%] top-[55%] h-auto w-[68%] max-w-none -translate-x-1/2 translate-y-[calc(var(--head-y)*-1)] [--head-y:50%]
+                            className="absolute left-[23%] top-[55%] h-auto w-[48.5%] max-w-none -translate-x-1/2 translate-y-[calc(var(--head-y)*-1)] [--head-y:50%]
                             origin-[50%_var(--head-y)] transition duration-500 ease-out motion-safe:group-hover:scale-105"
                         />
                     </Link>
                 </div>
  
                 {/* Desktop links */}
-                <ul className='hidden xl:flex items-center whitespace-nowrap mr-8 2xl:mr-20 gap-6 2xl:gap-14 font-[Arial,Helvetica,sans-serif] font-bold'>
-                    {links.map(({href, label}) => (
+                <ul className='hidden xl:flex flex-1 items-center justify-end whitespace-nowrap mr-4 2xl:mr-8 gap-6 2xl:gap-14 font-[Arial,Helvetica,sans-serif] font-bold'>                    {links.map(({href, label}) => (
                         <li key={href}>
                             <Link href={href} className={linkStyle}>{label}</Link>
                         </li>
@@ -59,7 +57,7 @@ export default function Header(){
                     <li className="ml-6">
                         <Link href='/booking' className='group relative inline-block -mt-1 text-xl font-bold text-white transition-colors duration-300'>
                             Book Now
-                            <span className='absolute left-0 -bottom-1 h-0.5 w-0 bg-red-500 transition-all duration-300 group-hover:w-full'></span>
+                            <span className='absolute left-0 -bottom-1 h-1 w-0 bg-red-500 transition-all duration-300 group-hover:w-full'></span>
                         </Link>
                     </li>
                 </ul>
